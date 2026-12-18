@@ -1,0 +1,188 @@
+open ai
+Upgrade
+Building wheels for collected packages: pytorch
+  Building wheel for pytorch (pyproject.toml) ... error
+  error: subprocess-exited-with-error
+
+
+  × Building wheel for pytorch (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [24 lines of output]
+      Traceback (most recent call last):
+        File "C:\Users\gibson\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 389, in <module>
+          main()
+        File "C:\Users\gibson\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 373, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\gibson\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pip\_vendor\pyproject_hooks\_in_process\_in_process.py", line 280, in build_wheel
+          return _build_backend().build_wheel(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\gibson\AppData\Local\Temp\pip-build-env-b3g3qu5o\overlay\Lib\site-packages\setuptools\build_meta.py", line 441, in build_wheel
+          return _build(['bdist_wheel', '--dist-info-dir', str(metadata_directory)])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\gibson\AppData\Local\Temp\pip-build-env-b3g3qu5o\overlay\Lib\site-packages\setuptools\build_meta.py", line 429, in _build
+          return self._build_with_temp_dir(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\gibson\AppData\Local\Temp\pip-build-env-b3g3qu5o\overlay\Lib\site-packages\setuptools\build_meta.py", line 410, in _build_with_temp_dir
+          self.run_setup()
+        File "C:\Users\gibson\AppData\Local\Temp\pip-build-env-b3g3qu5o\overlay\Lib\site-packages\setuptools\build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+        File "C:\Users\gibson\AppData\Local\Temp\pip-build-env-b3g3qu5o\overlay\Lib\site-packages\setuptools\build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ^^^^^^^^^^^^^^^^^^^^
+        File "<string>", line 15, in <module>
+      Exception: You tried to install "pytorch". The package named for PyTorch is "torch"
+      [end of output]
+
+
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for pytorch
+Failed to build pytorch
+
+
+[notice] A new release of pip is available: 26.0.1 -> 26.3.1
+[notice] To update, run: C:\Users\gibson\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe -m pip install --upgrade pip
+error: failed-wheel-build-for-install
+
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> pytorch
+
+Good news, Gibby! This is a really simple fix. You're installing the wrong package name.
+What's wrong?
+
+Your error explicitly states:
+Exception: You tried to install "pytorch".
+The package named for PyTorch is "torch"
+
+The Python package is called torch, not pytorch.pytorch
+Step 1: Install the correct package
+
+Open PowerShell or CMD and run:
+python -m pip install torch
+Step 2: Verify installation
+
+Once installed, run:
+python -c "import torch; print(torch.__version__)"
+
+If it prints a version number, PyTorch installed successfully.
+Step 3: Check GPU acceleration (optional)
+
+Since your desktop has an NVIDIA RTX 4060, you may want PyTorch to use your GPU.
+
+Check whether CUDA is available:
+python -c "import torch; print(torch.cuda.is_available())"
+
+    True: PyTorch can use your NVIDIA GPU.
+    False: CUDA acceleration isn't currently available through your PyTorch installation.
+
+You can find the appropriate CUDA-enabled installation command on the https://pytorch.org/get-started/locally/.pytorch
+
+Bottom line: Your error isn't caused by Python 3.12 or outdated pip. You simply need torch instead of pytorch.
+
+No need to reinstall Python!
+Favicon type
+Sources
+Downloading markupsafe-3.0.4-cp312-cp312-win_amd64.whl (14 kB)
+Installing collected packages: typing-extensions, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 69.2.0
+    Uninstalling setuptools-69.2.0:
+      Successfully uninstalled setuptools-69.2.0
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╺━━━━ 7/8 [torch]  WARNING: The scripts torchfrtrace.exe and torchrun.exe are installed in 'C:\Users\gibson\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed MarkupSafe-3.0.4 filelock-4.6.2 fsspec-2026.9.0 jinja2-3.1.6 networkx-3.7 setuptools-84.2.1 torch-2.16.0 typing-extensions-4.16.0
+
+
+[notice] A new release of pip is available: 26.0.1 -> 26.3.1
+[notice] To update, run: C:\Users\gibson\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe -m pip install --upgrade pip
+
+Awesome, Gibby! PyTorch installed successfully! ✅
+
+Your output confirms:
+Successfully installed ... torch-2.16.0
+⚠️ What about the warning?
+
+The warning:
+WARNING: The scripts torchfrtrace.exe and torchrun.exe
+are installed in a directory which is not on PATH.
+
+This is not an installation error.
+
+It simply means Windows won't recognize those executable commands directly until you add their directory to PATH.
+
+You can still import and use PyTorch normally.
+✅ Verify everything works
+
+Run this in PowerShell:
+python -c "import torch; print(torch.__version__)"
+
+You should see:
+2.16.0
+🚀 Check GPU support
+
+Since you have an RTX 4060, let's also check CUDA:
+python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
+
+If it returns:
+
+    True: Your GPU is available to PyTorch.
+    False: PyTorch isn't currently able to use CUDA.
+
+Bottom line
+
+✅ PyTorch installed successfully
+✅ No installation errors
+✅ PATH warning is not critical
+✅ Python 3.12 is working with your installed package
+
+One thing I'm curious about: Are you installing PyTorch for machine learning, neural networks, or something else?
+C:\Users\gibson\MNNRG>python -c "import torch; print(torch.__version__)"
+C:\Users\gibson\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\torch\_subclasses\functional_tensor.py:376: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+2.16.0+cpu
+
+
+Good progress, Gibby! PyTorch is installed and working, but we've identified two things.
+1. Missing NumPy ⚠️
+
+Your warning:
+UserWarning: Failed to initialize NumPy:
+No module named 'numpy'
+
+This means NumPy isn't installed in your Python environment.
+
+Fix:
+python -m pip install numpy
+
+PyTorch uses NumPy for certain numerical operations and data conversions.pytorch
+2. You're running CPU-only PyTorch ⚠️
+
+Your output:
+2.16.0+cpu
+
+This tells us:
+
+    ✅ PyTorch 2.16.0 installed successfully.
+    ✅ Python can import PyTorch.
+    ⚠️ Your installation is CPU-only.
+    ❌ Your NVIDIA GPU cannot accelerate PyTorch with this installation.
+
+Since you have an RTX 4060, I'd recommend installing a CUDA-enabled version.
+
+The official PyTorch installation page provides CUDA-specific installation commands.pytorch
+3. Verify NumPy and PyTorch
+
+After installing NumPy, run:
+python -c "import numpy; import torch; print('NumPy:', numpy.__version__); print('PyTorch:', torch.__version__)"
+
+That should confirm both packages are working.
+My recommendation
+
+Since you're working inside C:\Users\gibson\MNNRG, I'd get NumPy working first.
+
+Then we can address GPU acceleration if your project needs it.
+
+One question: Is MNNRG running on your RTX 4060 desktop, or are you developing it on another computer?
+Favicon typeFavicon type
+Sources
