@@ -59,7 +59,7 @@ def train(dataloader, model, loss_fn, optimizer):
 
         if batch % 100 == 0:
             loss, current = loss.item(), (batch + 1) * len(X)
-            with open(f"epoch_loss{datetime.now().minute + datetime.now().second}.txt", "a") as file:
+            with open(f"epoch_loss_{datetime.now().minute}_{datetime.now().second}.txt", "a") as file:
                 file.write(f"{loss:>7f} \n")
             print(f"loss: {loss:>7f}  [{current:>5d}/{size:>5d}]")
 
