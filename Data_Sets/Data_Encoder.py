@@ -3,7 +3,7 @@ import pathlib
 keylength = 10
 symbol_chart = [" ", "+", "-", "=", "?", "/"]
 script_dir = pathlib.Path(__file__).parent.resolve()
-with open(script_dir / "smallNumberDataSet_HumanReadable", "r") as data_file:
+with open(script_dir / "smallNumberDataKey_HumanReadable", "r") as data_file:
     for line in data_file:
         new_data_line = ""
         clean_line = line.strip()
@@ -25,7 +25,5 @@ with open(script_dir / "smallNumberDataSet_HumanReadable", "r") as data_file:
                 new_data_line += str(clean_line[i])
                 if i < len(clean_line)-1:
                     new_data_line += " "
-        with open(script_dir / "Encoded_Dataset", "a") as new_data_file:
+        with open(script_dir / "Encoded_OUTPUT_Dataset.txt", "a") as new_data_file:
             new_data_file.write(new_data_line + "\n")
-                    
-

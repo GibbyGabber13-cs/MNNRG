@@ -2,10 +2,10 @@ import torch
 import torch.nn as nn
 import numpy as np
 from torch.utils.data import Dataset, DataLoader
-
 import matplotlib.pyplot as plt     #data visualiser
 from datetime import datetime
 from pathlib import Path
+script_dir = Path(__file__).parent.resolve()
 #most tutorials dont have txt file data in there tutorials, copilot was used for building lines 8-24 resources linked in copiolot.txt
 class AdditionDataSet(Dataset):
     def __init__(self, input_file, output_file):    #input_file and output_file are both paths to the data, this may be replaced with one path to the file holding a single input and output file
@@ -34,15 +34,15 @@ class NeuralNetowrk(nn.Module):
         super().__init__()  #initialises all nnModule machinery to the class
         #originally called self.linear_relu_stack but layers is easyer to understand
         self.layers = nn.Sequential(
-            nn.Linear(4,10),
+            nn.Linear(10,10),
             nn.ReLU(),
-            nn.Linear(10,1)
+            nn.Linear(10,10)
         )
     def forward(self, x):
         logits = self.layers(x)
         return logits
 
-def train(dataloader, model, loss_fn, optimizer):
+def train(dataloader, model, loss_fn, optimizer, epochlossFile):
     size = len(dataloader.dataset)
     model.train()
     for batch, (X, y) in enumerate(dataloader):
@@ -59,7 +59,7 @@ def train(dataloader, model, loss_fn, optimizer):
 
         if batch % 100 == 0:
             loss, current = loss.item(), (batch + 1) * len(X)
-            with open(f"epoch_loss_{datetime.now().minute}_{datetime.now().second}.txt", "a") as file:
+            with open(script_dir/epochlossFile, "a") as file:
                 file.write(f"{loss:>7f} \n")
             print(f"loss: {loss:>7f}  [{current:>5d}/{size:>5d}]")
 
@@ -79,27 +79,28 @@ def test(dataloader, model, loss_fn):
     print(f"Test Error: \n Accuracy: {(100*correct):>0.1f}%, Avg loss: {test_loss:>8f} \n")
 
 def saveWeights(model, t):
-        with open(f"MNNRG_Weights_{t}_{datetime.now().day}_{datetime.now().hour}_{datetime.now().minute }_{ datetime.now().second}", "w") as file:
+        with open(script_dir/f"MNNRG_Weights_{t}_{datetime.now().day}_{datetime.now().hour}_{datetime.now().minute }_{ datetime.now().second}", "w") as file:
                 for name, parameter in model.named_parameters():
                     file.write(f"{name}: \n")
                     file.write(str(parameter.detach().cpu().numpy()))
                     file.write("\n \n")
 model = NeuralNetowrk().to(device)
+epochlossFile = f"epoch_loss_888.txt"
 loss_fn = nn.MSELoss()
 optimizer = torch.optim.SGD(model.parameters(), lr=1e-3)
-with open(f"epoch_loss{datetime.now().minute + datetime.now().second}.txt", "a") as file:
+with open(script_dir/epochlossFile, "a") as file:
                 file.write(f"{datetime.now()} \n")
 # Compact numbers only (e.g., '20261218191500')
 print(model)
-training_input_path = "input.txt"
-training_output_path = "output.txt"
+training_input_path = script_dir/"Data_Sets"/"Encoded_INPUT_Dataset.txt"
+training_output_path = script_dir/"Data_Sets"/"Encoded_OUTPUT_Dataset.txt"
 addiTrainDataset = AdditionDataSet(training_input_path, training_output_path)
 
 train_dataloader = DataLoader(addiTrainDataset, batch_size = 8, shuffle = True)    #this loads it as the training set for the network
-epochs = 5
+epochs = 200
 for t in range(epochs):
     saveWeights(model, t)
     print(f"Epoch {t+1}\n-------------------------------")
-    train(train_dataloader, model, loss_fn, optimizer)
+    train(train_dataloader, model, loss_fn, optimizer, epochlossFile)
     #test(test_dataloader, model, loss_fn)
 print("Done!")
