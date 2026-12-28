@@ -1,5 +1,5 @@
+from inspect import _void
 def main(start: int, end: int) -> _void:
-    from inspect import _void
     import pathlib
     script_dir = pathlib.Path(__file__).parent.resolve()
 
