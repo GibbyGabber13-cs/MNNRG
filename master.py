@@ -3,7 +3,7 @@ import Data_Sets.Data_Encoder as Data_Encoder
 import finalError
 import addi
 import epochPlot
-max = 10
+max = 20
 for i in range(max):
     i += 1
     print(f"generating data set {i} of {max}")
