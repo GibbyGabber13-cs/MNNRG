@@ -9,19 +9,25 @@ def plot_epoch_loss(epochlossFile):
         print(f"ERROR: {epochlossFile} does not exist")
         return
     epochloss = np.loadtxt(epochlossFile, skiprows=1)
-    if(min(epochloss) < 0):
+    minE = min(epochloss)
+    if(minE < 0):
         pos = False
     with open(script_dir / "FEC.txt", "a") as file:
-        file.write(f"{str(epochloss[-1])} \n")
+        file.write(f"{str(minE)} \n")
         file.close()
     plt.figure()
     plt.plot(epochloss)
     if(pos == True):
+        c = minE * 0.99
+        while(c > 300):
+            c = c - (c / 10)
+        print(c)
         x = np.arange(len(epochloss))
-        b, log_a = np.polyfit(x, np.log(epochloss), 1)
+        b, log_a = np.polyfit(x, np.log(epochloss - c), 1, w = (epochloss - c)*(epochloss - c))
         a = np.exp(log_a)
-        y_aprox = a * np.exp(b * x)
+        y_aprox = a * np.exp(b * x) + c
         plt.plot(y_aprox)
+
     plt.xlabel("Epoch")
     plt.ylabel("Loss")
     plt.title("Training Loss per Epoch")
@@ -29,4 +35,6 @@ def plot_epoch_loss(epochlossFile):
     training_results.mkdir(exist_ok=True)
     plt.savefig(training_results / epochlossFile.with_suffix(".png").name, dpi=300)
     plt.close()
-plot_epoch_loss("epoch_loss_9.txt")
+for i in range(10):
+    i += 1
+    plot_epoch_loss(f"epoch_loss_{i}.txt") 
