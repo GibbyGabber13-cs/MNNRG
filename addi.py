@@ -58,12 +58,19 @@ def main(EPOCH_Len: int, batch_size: int, learning_rate: float, count: int) -> N
             optimizer.step()
             optimizer.zero_grad()
 
-            if batch % 100 == 0:
-                loss, current = loss.item(), (batch + 1) * len(X)
-                with open(script_dir/epochlossFile, "a") as file:
-                    file.write(f"{loss:>7f} \n")
-                    file.close()
-                print(f"loss: {loss:>7f}  [{current:>5d}/{size:>5d}]")
+            total_loss += loss.item() * len(X)
+
+        epochloss = total_loss / size
+        with open(script_dir/epochlossFile, "a") as file:
+            file.write(f"{epochloss:>7f} \n")
+            file.close()
+
+            # if batch % 100 == 0:
+            #     loss, current = loss.item(), (batch + 1) * len(X)
+            #     with open(script_dir/epochlossFile, "a") as file:
+            #         file.write(f"{loss:>7f} \n")
+            #         file.close()
+            #     print(f"loss: {loss:>7f}  [{current:>5d}/{size:>5d}]")
 
     def test(dataloader, model, loss_fn):
         size = len(dataloader.dataset)
